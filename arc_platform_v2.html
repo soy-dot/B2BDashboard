@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARC — B2B Data Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #050608;
+  --s1:       #0c0e12;
+  --s2:       #111418;
+  --s3:       #181d24;
+  --s4:       #1e242e;
+  --b1:       rgba(255,255,255,0.05);
+  --b2:       rgba(255,255,255,0.09);
+  --b3:       rgba(255,255,255,0.15);
+  --tp:       #f4f6fa;
+  --ts:       #7a8499;
+  --tm:       #3a4155;
+
+  --blue:     #3b82f6;
+  --blue-d:   #1d4ed8;
+  --blue-dim: rgba(59,130,246,0.10);
+  --blue-mid: rgba(59,130,246,0.18);
+  --cyan:     #06b6d4;
+  --cyan-dim: rgba(6,182,212,0.10);
+  --teal:     #14b8a6;
+  --teal-dim: rgba(20,184,166,0.10);
+  --ice:      #a5f3fc;
+  --green:    #22d3a5;
+  --red:      #f87171;
+  --amber:    #fbbf24;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+
+  --sidebar: 256px;
+  --topbar:  60px;
+  --f: 'Pretendard', -apple-system, sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: var(--f);
+  background: var(--bg);
+  color: var(--tp);
+  font-size: 16px;
+  line-height: 1.5;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── SHELL ── */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar) 1fr;
+  grid-template-rows: var(--topbar) 1fr;
+  height: 100vh;
+}
+
+/* ── TOPBAR ── */
+.topbar {
+  grid-column: 1/-1;
+  background: var(--s1);
+  border-bottom: 1px solid var(--b1);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 18px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--tp);
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 30px; height: 30px;
+  background: var(--blue);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.logo-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  background: var(--cyan-dim);
+  border: 1px solid rgba(6,182,212,0.2);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.topbar-divider { width:1px; height:20px; background:var(--b2); flex-shrink:0; }
+
+.ai-input {
+  flex: 1;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--s3);
+  border: 1px solid var(--b2);
+  border-radius: var(--r-md);
+  padding: 0 16px;
+  height: 38px;
+  cursor: text;
+  transition: border-color 0.2s;
+}
+.ai-input:hover { border-color: rgba(59,130,246,0.35); }
+
+.ai-spark {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: var(--blue-mid);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.ai-placeholder { font-size: 14px; color: var(--tm); flex: 1; }
+.ai-kbd {
+  font-size: 11px; color: var(--tm);
+  background: var(--s4); border: 1px solid var(--b2);
+  border-radius: 4px; padding: 2px 6px;
+  font-family: monospace;
+}
+
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+
+.status-pill {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 13px; color: var(--ts);
+  background: var(--s2); border: 1px solid var(--b1);
+  border-radius: 20px; padding: 6px 14px;
+}
+.status-dot { width:7px; height:7px; border-radius:50%; background:var(--green); flex-shrink:0; }
+
+.persona-toggle {
+  display: flex;
+  background: var(--s3); border: 1px solid var(--b2);
+  border-radius: var(--r-md); padding: 3px; gap: 2px;
+}
+.ptab {
+  padding: 6px 14px; border-radius: 9px;
+  font-size: 13px; font-weight: 600; font-family: var(--f);
+  cursor: pointer; border: none; background: transparent;
+  color: var(--ts); transition: all 0.2s;
+}
+.ptab.on { background: var(--blue); color: #fff; }
+
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-d), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 800; color: #fff; cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  background: var(--s1);
+  border-right: 1px solid var(--b1);
+  padding: 20px 0;
+  display: flex; flex-direction: column;
+  overflow-y: auto;
+}
+
+.nav-group { margin-bottom: 6px; }
+.nav-group-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.14em; color: var(--tm);
+  padding: 8px 22px 6px;
+  text-transform: uppercase;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 22px;
+  font-size: 15px; font-weight: 500;
+  color: var(--ts); cursor: pointer;
+  border-left: 2px solid transparent;
+  transition: all 0.15s;
+  position: relative;
+}
+.nav-item:hover { background: var(--s2); color: var(--tp); }
+.nav-item.on {
+  background: var(--blue-dim);
+  color: var(--tp);
+  border-left-color: var(--blue);
+}
+
+.nav-ic {
+  width: 20px; height: 20px; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 15px; opacity: 0.6; flex-shrink: 0;
+}
+.nav-item.on .nav-ic { opacity: 1; }
+
+.nav-badge {
+  margin-left: auto;
+  font-size: 11px; font-weight: 700;
+  color: var(--cyan); background: var(--cyan-dim);
+  border: 1px solid rgba(6,182,212,0.2);
+  padding: 2px 8px; border-radius: 10px;
+}
+
+.nav-div { height: 1px; background: var(--b1); margin: 10px 22px; }
+
+/* ── MAIN ── */
+.main {
+  overflow-y: auto;
+  background: var(--bg);
+  padding: 32px 36px;
+  display: flex; flex-direction: column; gap: 28px;
+}
+
+/* ── PAGES ── */
+.page { display: none; flex-direction: column; gap: 28px; }
+.page.on { display: flex; }
+
+/* ── ONBOARDING ── */
+.onboard {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 52px;
+}
+
+.ob-logo {
+  display: flex; align-items: center; gap: 14px;
+}
+.ob-logomark {
+  width: 48px; height: 48px; border-radius: 14px;
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 900; color: #fff;
+}
+.ob-logotype {
+  font-size: 36px; font-weight: 900;
+  letter-spacing: 0.06em; color: var(--tp);
+}
+
+.ob-heading {
+  text-align: center;
+}
+.ob-title {
+  font-size: 30px; font-weight: 800;
+  color: var(--tp); line-height: 1.25; letter-spacing: -0.02em;
+}
+.ob-sub {
+  font-size: 17px; color: var(--ts); margin-top: 10px; font-weight: 400;
+}
+
+.ob-cards {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 20px; max-width: 720px; width: 100%; padding: 0 20px;
+}
+
+.ob-card {
+  background: var(--s1); border: 1px solid var(--b2);
+  border-radius: var(--r-xl); padding: 34px 30px;
+  cursor: pointer; transition: all 0.25s;
+}
+.ob-card:hover {
+  border-color: var(--blue);
+  background: var(--s2);
+  transform: translateY(-3px);
+}
+
+.ob-card-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 18px;
+}
+.ob-card-icon.blue { background: var(--blue-dim); }
+.ob-card-icon.cyan { background: var(--cyan-dim); }
+
+.ob-card-title { font-size: 22px; font-weight: 800; color: var(--tp); margin-bottom: 8px; }
+.ob-card-desc { font-size: 14px; color: var(--ts); line-height: 1.6; }
+
+.ob-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 18px; }
+.ob-tag {
+  font-size: 12px; font-weight: 600;
+  padding: 4px 11px; border-radius: 5px;
+}
+.ob-tag.blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,0.22); }
+.ob-tag.cyan { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(6,182,212,0.22); }
+
+/* ── PAGE HEADER ── */
+.ph {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px;
+}
+.ph-title {
+  font-size: 31px; font-weight: 800;
+  letter-spacing: -0.025em; color: var(--tp); line-height: 1.15;
+}
+.ph-sub { font-size: 16px; color: var(--ts); margin-top: 6px; font-weight: 400; }
+.ph-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+
+.btn {
+  padding: 11px 22px; border-radius: var(--r-md);
+  font-size: 15px; font-weight: 700; font-family: var(--f);
+  cursor: pointer; border: none; transition: all 0.15s;
+  letter-spacing: -0.01em;
+}
+.btn-p { background: var(--blue); color: #fff; }
+.btn-p:hover { background: #5b96f8; }
+.btn-g { background: var(--s3); color: var(--ts); border: 1px solid var(--b2); }
+.btn-g:hover { color: var(--tp); background: var(--s4); }
+
+/* ── STAT GRID ── */
+.sg { display: grid; gap: 14px; }
+.sg4 { grid-template-columns: repeat(4,1fr); }
+.sg3 { grid-template-columns: repeat(3,1fr); }
+.sg2 { grid-template-columns: 1fr 1fr; }
+
+.sc {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r-lg); padding: 24px 26px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.2s;
+}
+.sc:hover { border-color: var(--b2); }
+.sc::after {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.sc.bl::after { background: var(--blue); }
+.sc.cy::after { background: var(--cyan); }
+.sc.tl::after { background: var(--teal); }
+.sc.gn::after { background: var(--green); }
+
+.sc-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--tm); margin-bottom: 12px;
+}
+.sc-val {
+  font-size: 42px; font-weight: 800;
+  letter-spacing: -0.04em; line-height: 1;
+  margin-bottom: 8px;
+}
+.sc-val.bl { color: var(--blue); }
+.sc-val.cy { color: var(--cyan); }
+.sc-val.tl { color: var(--teal); }
+.sc-val.gn { color: var(--green); }
+.sc-val sup { font-size: 22px; font-weight: 700; letter-spacing: 0; }
+
+.sc-desc { font-size: 14px; color: var(--ts); }
+.sc-trend {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; font-weight: 700;
+  padding: 3px 9px; border-radius: 5px; margin-top: 10px;
+}
+.up { background: rgba(34,211,165,0.1); color: var(--green); }
+.nt { background: var(--s3); color: var(--tm); }
+
+/* ── SECTION HEADER ── */
+.sh { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.sh-title { font-size: 20px; font-weight: 700; color: var(--tp); }
+.sh-sub { font-size: 14px; color: var(--tm); margin-top: 3px; }
+.sh-action { font-size: 14px; font-weight: 600; color: var(--blue); cursor: pointer; }
+
+/* ── DATA CARDS ── */
+.dc {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r-lg); padding: 26px;
+  transition: border-color 0.2s;
+}
+.dc:hover { border-color: var(--b2); }
+
+.dc-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.dc-title { font-size: 17px; font-weight: 700; color: var(--tp); }
+.dc-sub { font-size: 13px; color: var(--tm); margin-top: 3px; }
+
+.tag {
+  font-size: 12px; font-weight: 700;
+  padding: 4px 11px; border-radius: 5px; white-space: nowrap;
+}
+.tag.bl { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+.tag.cy { background: var(--cyan-dim); color: var(--cyan); border: 1px solid rgba(6,182,212,0.2); }
+.tag.tl { background: var(--teal-dim); color: var(--teal); border: 1px solid rgba(20,184,166,0.2); }
+
+/* ── BAR LIST ── */
+.bl-list { display: flex; flex-direction: column; gap: 13px; }
+.bl-row { display: flex; align-items: center; gap: 12px; }
+.bl-label { font-size: 14px; font-weight: 500; color: var(--ts); min-width: 88px; flex-shrink: 0; }
+.bl-track { flex: 1; height: 7px; background: var(--s3); border-radius: 4px; overflow: hidden; }
+.bl-fill { height: 100%; border-radius: 4px; }
+.bl-fill.bl { background: var(--blue); }
+.bl-fill.cy { background: var(--cyan); }
+.bl-fill.tl { background: var(--teal); }
+.bl-fill.gn { background: var(--green); }
+.bl-fill.rd { background: var(--red); }
+.bl-val { font-size: 14px; font-weight: 700; color: var(--tp); min-width: 40px; text-align: right; }
+
+/* ── MINI BARS ── */
+.mb { display: flex; align-items: flex-end; gap: 4px; height: 44px; }
+.mb-bar { flex: 1; border-radius: 3px 3px 0 0; opacity: 0.7; }
+
+/* ── SEGMENT LIST ── */
+.sl { display: flex; flex-direction: column; gap: 10px; }
+.sl-item {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--s2); border: 1px solid var(--b1);
+  border-radius: var(--r-md); padding: 16px 18px;
+  cursor: pointer; transition: all 0.15s;
+}
+.sl-item:hover { background: var(--s3); border-color: var(--b2); }
+.sl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.sl-info { flex: 1; }
+.sl-name { font-size: 15px; font-weight: 700; color: var(--tp); }
+.sl-desc { font-size: 13px; color: var(--tm); margin-top: 2px; }
+.sl-count { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; text-align: right; }
+.sl-unit { font-size: 12px; color: var(--tm); margin-top: 1px; text-align: right; }
+.sl-arrow { font-size: 18px; color: var(--tm); }
+
+/* ── FILTER PANEL ── */
+.fp {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r-lg); padding: 24px 26px;
+}
+.fp-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.fp-row:last-child { margin-bottom: 0; }
+.fp-label { font-size: 12px; font-weight: 700; color: var(--tm); min-width: 76px; letter-spacing: 0.05em; }
+
+.chip {
+  padding: 7px 16px; border-radius: 20px;
+  font-size: 14px; font-weight: 500; font-family: var(--f);
+  cursor: pointer; border: 1px solid var(--b2);
+  background: var(--s3); color: var(--ts);
+  transition: all 0.15s;
+}
+.chip:hover { color: var(--tp); border-color: rgba(59,130,246,0.4); }
+.chip.on { background: var(--blue-dim); color: var(--blue); border-color: rgba(59,130,246,0.35); }
+
+.fp-result {
+  margin-top: 18px; padding-top: 18px;
+  border-top: 1px solid var(--b1);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.fp-num { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; color: var(--blue); }
+.fp-unit { font-size: 15px; color: var(--ts); margin-top: 4px; }
+
+/* ── AI PANEL ── */
+.ap {
+  background: var(--s1);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-radius: var(--r-lg); padding: 24px 26px;
+}
+.ap-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.ap-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--blue-mid); display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 900; color: var(--blue); flex-shrink: 0;
+}
+.ap-title { font-size: 16px; font-weight: 700; color: var(--tp); }
+.ap-sub { font-size: 13px; color: var(--tm); margin-top: 2px; }
+
+.ap-items { display: flex; flex-direction: column; gap: 9px; }
+.ap-item {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--s3); border: 1px solid var(--b1);
+  border-radius: var(--r-md); padding: 13px 16px;
+  font-size: 14px; font-weight: 500; color: var(--ts);
+  cursor: pointer; transition: all 0.15s;
+}
+.ap-item:hover { background: var(--blue-dim); border-color: rgba(59,130,246,0.25); color: var(--tp); }
+.ap-ic { font-size: 15px; flex-shrink: 0; }
+.ap-arrow { margin-left: auto; color: var(--tm); font-size: 15px; }
+
+/* ── CATALOG ── */
+.cat {
+  background: var(--s1); border: 1px solid var(--b1);
+  border-radius: var(--r-lg); overflow: hidden;
+}
+.cat-head {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr;
+  padding: 14px 24px; background: var(--s2);
+  border-bottom: 1px solid var(--b1);
+}
+.cat-hc {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; color: var(--tm); text-transform: uppercase;
+}
+.cat-row {
+  display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr;
+  padding: 18px 24px; border-bottom: 1px solid var(--b1);
+  cursor: pointer; transition: background 0.15s; align-items: center;
+}
+.cat-row:last-child { border-bottom: none; }
+.cat-row:hover { background: var(--s2); }
+.cat-name { font-size: 15px; font-weight: 700; color: var(--tp); }
+.cat-cat { font-size: 12px; color: var(--tm); margin-top: 2px; }
+.cat-val { font-size: 15px; font-weight: 600; color: var(--tp); }
+.qb { display: flex; align-items: center; gap: 8px; }
+.qt { width: 56px; height: 5px; background: var(--s3); border-radius: 3px; overflow: hidden; }
+.qf { height: 100%; border-radius: 3px; background: var(--cyan); }
+.q-val { font-size: 13px; color: var(--cyan); font-weight: 600; }
+
+.cbadge {
+  font-size: 11px; font-weight: 700;
+  padding: 3px 9px; border-radius: 5px;
+}
+.cbadge.hi { background: rgba(34,211,165,0.1); color: var(--green); }
+.cbadge.md { background: rgba(251,191,36,0.1); color: var(--amber); }
+
+/* ── SCHEMA ── */
+.schema {
+  background: var(--bg); border: 1px solid var(--b1);
+  border-radius: var(--r-md); padding: 16px 20px;
+  font-family: 'Courier New', monospace; font-size: 13px;
+  line-height: 2; color: var(--ts);
+}
+.sk { color: var(--blue); }
+.st { color: var(--cyan); }
+.sc2 { color: var(--tm); }
+
+/* ── EXPORT ROW ── */
+.er { display: flex; gap: 10px; flex-wrap: wrap; }
+.ebtn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 11px 20px; border-radius: var(--r-md);
+  font-size: 14px; font-weight: 700; font-family: var(--f);
+  cursor: pointer; transition: all 0.15s;
+  border: 1px solid var(--b2); background: var(--s3); color: var(--ts);
+}
+.ebtn:hover { color: var(--tp); background: var(--s4); }
+.ebtn.p { background: var(--blue); color: #fff; border-color: transparent; }
+.ebtn.p:hover { background: #5b96f8; }
+
+/* ── INFOBOX ── */
+.ib {
+  background: var(--s3); border: 1px solid var(--b1);
+  border-radius: var(--r-md); padding: 14px 18px;
+  font-size: 14px; color: var(--ts);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--s4); border-radius: 2px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page.on { animation: fadeUp 0.22s ease; }
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div class="onboard" id="ob">
+  <div class="ob-logo">
+    <div class="ob-logomark">A</div>
+    <div class="ob-logotype">ARC</div>
+  </div>
+  <div class="ob-heading">
+    <div class="ob-title">어떤 목적으로 접속하시나요?</div>
+    <div class="ob-sub">접속 목적에 맞는 데이터 뷰를 제공합니다</div>
+  </div>
+  <div class="ob-cards">
+    <div class="ob-card" onclick="enter('ad')">
+      <div class="ob-card-icon blue">📡</div>
+      <div class="ob-card-title">광고 · 리서치사</div>
+      <div class="ob-card-desc">디지털 노마드 오디언스의 이동·소비·루틴 패턴 데이터를 탐색하고 구매합니다</div>
+      <div class="ob-tags">
+        <span class="ob-tag blue">이동 패턴</span>
+        <span class="ob-tag blue">소비 루틴</span>
+        <span class="ob-tag blue">체류국</span>
+      </div>
+    </div>
+    <div class="ob-card" onclick="enter('my')">
+      <div class="ob-card-icon cyan">🗄️</div>
+      <div class="ob-card-title">마이데이터 사업자</div>
+      <div class="ob-card-desc">생활 루틴·생체·다통화 자산 데이터 카탈로그를 탐색하고 API로 연동합니다</div>
+      <div class="ob-tags">
+        <span class="ob-tag cyan">생활 루틴</span>
+        <span class="ob-tag cyan">생체 데이터</span>
+        <span class="ob-tag cyan">다통화</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHELL -->
+<div class="shell" id="shell" style="display:none">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      ARC
+      <span class="logo-tag">B2B DATA</span>
+    </div>
+    <div class="topbar-divider"></div>
+
+    <div class="ai-input">
+      <div class="ai-spark">✦</div>
+      <div class="ai-placeholder" id="ai-ph">세그먼트를 자연어로 탐색하세요 — 예: "동남아 6개월+ 체류, 루틴 안정적인 프리랜서"</div>
+      <div class="ai-kbd">⌘K</div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        잔여 <strong style="color:var(--tp);margin:0 2px">847</strong> / 1,000
+      </div>
+      <div class="persona-toggle">
+        <button class="ptab on" id="pt-ad" onclick="switchP('ad')">광고·리서치</button>
+        <button class="ptab" id="pt-my" onclick="switchP('my')">마이데이터</button>
+      </div>
+      <div class="avatar" id="av">A</div>
+    </div>
+  </header>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="nav-group">
+      <div class="nav-group-label">메인</div>
+      <div class="nav-item on" id="n-ov" onclick="go('ov')">
+        <div class="nav-ic">⊞</div> 개요
+      </div>
+      <div class="nav-item" id="n-ex" onclick="go('ex')">
+        <div class="nav-ic">◎</div> 데이터 탐색
+        <div class="nav-badge" id="ex-badge">3</div>
+      </div>
+      <div class="nav-item" id="n-ca" onclick="go('ca')">
+        <div class="nav-ic">≡</div> 카탈로그
+      </div>
+    </div>
+    <div class="nav-div"></div>
+    <div class="nav-group">
+      <div class="nav-group-label">연동</div>
+      <div class="nav-item"><div class="nav-ic">↗</div> 내보내기</div>
+      <div class="nav-item"><div class="nav-ic">⟨/⟩</div> API 연동</div>
+    </div>
+    <div class="nav-div"></div>
+    <div class="nav-group">
+      <div class="nav-group-label">계정</div>
+      <div class="nav-item"><div class="nav-ic">◈</div> 플랜 관리</div>
+      <div class="nav-item"><div class="nav-ic">⚙</div> 설정</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- ══ 광고 개요 ══ -->
+    <div class="page on" id="p-ad-ov">
+      <div class="ph">
+        <div>
+          <div class="ph-title">오디언스 개요</div>
+          <div class="ph-sub">글로벌 디지털 노마드 · 실시간 집계</div>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-g">리포트 예약</button>
+          <button class="btn btn-p">세그먼트 추출 →</button>
+        </div>
+      </div>
+
+      <div class="sg sg4">
+        <div class="sc bl">
+          <div class="sc-label">활성 유저</div>
+          <div class="sc-val bl">120<sup>K</sup></div>
+          <div class="sc-desc">전 세계 글로벌 워커</div>
+          <div class="sc-trend up">↑ 12% 전월</div>
+        </div>
+        <div class="sc cy">
+          <div class="sc-label">커버 국가</div>
+          <div class="sc-val cy">47</div>
+          <div class="sc-desc">SEA · EU · LATAM</div>
+          <div class="sc-trend up">↑ 3개국 확장</div>
+        </div>
+        <div class="sc tl">
+          <div class="sc-label">일일 이벤트</div>
+          <div class="sc-val tl">10<sup>M+</sup></div>
+          <div class="sc-desc">행동·위치·결제·채팅</div>
+          <div class="sc-trend nt">30초 갱신</div>
+        </div>
+        <div class="sc gn">
+          <div class="sc-label">평균 체류 기간</div>
+          <div class="sc-val gn">4.2<sup style="font-size:20px">개월</sup></div>
+          <div class="sc-desc">체류국 기준 중앙값</div>
+          <div class="sc-trend up">↑ 체류 안정화</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sh">
+          <div>
+            <div class="sh-title">핵심 데이터 미리보기</div>
+            <div class="sh-sub">광고·리서치에 가장 활용되는 3개 시그널</div>
+          </div>
+          <span class="sh-action" onclick="go('ex')">전체 탐색 →</span>
+        </div>
+        <div class="sg sg3">
+          <div class="dc">
+            <div class="dc-head">
+              <div><div class="dc-title">이동 계획성</div><div class="dc-sub">GPS · 계획 vs 즉흥 비율</div></div>
+              <span class="tag bl">이동</span>
+            </div>
+            <div class="bl-list">
+              <div class="bl-row"><div class="bl-label">계획형</div><div class="bl-track"><div class="bl-fill bl" style="width:72%"></div></div><div class="bl-val">72%</div></div>
+              <div class="bl-row"><div class="bl-label">혼합형</div><div class="bl-track"><div class="bl-fill cy" style="width:19%"></div></div><div class="bl-val">19%</div></div>
+              <div class="bl-row"><div class="bl-label">즉흥형</div><div class="bl-track"><div class="bl-fill rd" style="width:9%"></div></div><div class="bl-val">9%</div></div>
+            </div>
+            <div class="mb" style="margin-top:14px">
+              <div class="mb-bar" style="height:55%;background:var(--blue)"></div>
+              <div class="mb-bar" style="height:70%;background:var(--blue)"></div>
+              <div class="mb-bar" style="height:62%;background:var(--blue)"></div>
+              <div class="mb-bar" style="height:82%;background:var(--blue)"></div>
+              <div class="mb-bar" style="height:76%;background:var(--blue)"></div>
+              <div class="mb-bar" style="height:91%;background:var(--blue)"></div>
+              <div class="mb-bar" style="height:86%;background:var(--blue)"></div>
+              <div class="mb-bar" style="height:95%;background:var(--blue)"></div>
+            </div>
+            <div style="font-size:12px;color:var(--tm);margin-top:4px">최근 30일 계획형 비율</div>
+          </div>
+
+          <div class="dc">
+            <div class="dc-head">
+              <div><div class="dc-title">현지 vs 해외 소비</div><div class="dc-sub">멀티커런시 카드 기반</div></div>
+              <span class="tag cy">소비</span>
+            </div>
+            <div class="bl-list">
+              <div class="bl-row"><div class="bl-label">현지 소비</div><div class="bl-track"><div class="bl-fill cy" style="width:58%"></div></div><div class="bl-val">58%</div></div>
+              <div class="bl-row"><div class="bl-label">해외 구독</div><div class="bl-track"><div class="bl-fill bl" style="width:26%"></div></div><div class="bl-val">26%</div></div>
+              <div class="bl-row"><div class="bl-label">송금·환전</div><div class="bl-track"><div class="bl-fill tl" style="width:16%"></div></div><div class="bl-val">16%</div></div>
+            </div>
+            <div class="ib" style="margin-top:14px">
+              <div style="font-size:12px;color:var(--tm);margin-bottom:4px">평균 소비 통화 수</div>
+              <div style="font-size:34px;font-weight:800;color:var(--cyan);letter-spacing:-0.03em">3.4<span style="font-size:16px;color:var(--ts);font-weight:500;margin-left:5px">개국 통화</span></div>
+            </div>
+          </div>
+
+          <div class="dc">
+            <div class="dc-head">
+              <div><div class="dc-title">체류 기간 분포</div><div class="dc-sub">출입국 + 체류국 확인 기반</div></div>
+              <span class="tag tl">체류</span>
+            </div>
+            <div class="bl-list">
+              <div class="bl-row"><div class="bl-label">1개월 미만</div><div class="bl-track"><div class="bl-fill rd" style="width:14%"></div></div><div class="bl-val">14%</div></div>
+              <div class="bl-row"><div class="bl-label">1~3개월</div><div class="bl-track"><div class="bl-fill cy" style="width:31%"></div></div><div class="bl-val">31%</div></div>
+              <div class="bl-row"><div class="bl-label">3~6개월</div><div class="bl-track"><div class="bl-fill bl" style="width:38%"></div></div><div class="bl-val">38%</div></div>
+              <div class="bl-row"><div class="bl-label">6개월+</div><div class="bl-track"><div class="bl-fill tl" style="width:17%"></div></div><div class="bl-val">17%</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ap">
+        <div class="ap-head">
+          <div class="ap-icon">✦</div>
+          <div>
+            <div class="ap-title">ARC AI — 자연어로 세그먼트 탐색</div>
+            <div class="ap-sub">워커 채팅 패턴까지 학습한 동일 모델 · 조건 입력 시 자동 필터 세팅</div>
+          </div>
+        </div>
+        <div class="ap-items">
+          <div class="ap-item" onclick="go('ex')"><span class="ap-ic">🌏</span> "동남아 6개월 이상 체류, 루틴 안정적인 프리랜서 뽑아줘"<span class="ap-arrow">→</span></div>
+          <div class="ap-item" onclick="go('ex')"><span class="ap-ic">💳</span> "해외 SaaS 구독 높고 충동 지출 낮은 테크 워커 세그먼트"<span class="ap-arrow">→</span></div>
+          <div class="ap-item" onclick="go('ex')"><span class="ap-ic">📍</span> "최근 3개월 3개국+ 이동, 계획형 이동 70% 이상"<span class="ap-arrow">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 마이데이터 개요 ══ -->
+    <div class="page" id="p-my-ov">
+      <div class="ph">
+        <div>
+          <div class="ph-title">데이터 카탈로그</div>
+          <div class="ph-sub">생활 · 생체 · 금융 · 채팅 데이터 · 동의 기반</div>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-g">스키마 다운로드</button>
+          <button class="btn btn-p">API 연동 시작 →</button>
+        </div>
+      </div>
+
+      <div class="sg sg4">
+        <div class="sc cy">
+          <div class="sc-label">수집 항목 수</div>
+          <div class="sc-val cy">84</div>
+          <div class="sc-desc">1인 기준 일 평균</div>
+          <div class="sc-trend up">↑ 9.9KB / 일</div>
+        </div>
+        <div class="sc bl">
+          <div class="sc-label">평균 동의율</div>
+          <div class="sc-val bl">73<sup>%</sup></div>
+          <div class="sc-desc">전체 항목 기준</div>
+          <div class="sc-trend up">↑ 2.1% 전월</div>
+        </div>
+        <div class="sc tl">
+          <div class="sc-label">데이터 신선도</div>
+          <div class="sc-val tl">30<sup style="font-size:20px">초</sup></div>
+          <div class="sc-desc">실시간 갱신 주기</div>
+          <div class="sc-trend nt">99% 업타임</div>
+        </div>
+        <div class="sc gn">
+          <div class="sc-label">API 응답속도</div>
+          <div class="sc-val gn">38<sup style="font-size:20px">ms</sup></div>
+          <div class="sc-desc">평균 레이턴시</div>
+          <div class="sc-trend nt">P99 &lt; 120ms</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sh">
+          <div><div class="sh-title">핵심 데이터 미리보기</div><div class="sh-sub">마이데이터 연동에 가장 활용되는 3개 시그널</div></div>
+          <span class="sh-action" onclick="go('ca')">전체 카탈로그 →</span>
+        </div>
+        <div class="sg sg3">
+          <div class="dc">
+            <div class="dc-head">
+              <div><div class="dc-title">기상 시각 편차</div><div class="dc-sub">웨어러블 수면 데이터 기반</div></div>
+              <span class="tag cy">루틴</span>
+            </div>
+            <div style="margin:10px 0 16px">
+              <div style="font-size:44px;font-weight:800;color:var(--cyan);letter-spacing:-0.04em">±22<span style="font-size:20px;color:var(--ts);font-weight:500;margin-left:4px">분</span></div>
+              <div style="font-size:14px;color:var(--ts);margin-top:4px">전체 유저 평균 편차</div>
+            </div>
+            <div class="bl-list">
+              <div class="bl-row"><div class="bl-label">±15분 이내</div><div class="bl-track"><div class="bl-fill cy" style="width:44%"></div></div><div class="bl-val">44%</div></div>
+              <div class="bl-row"><div class="bl-label">±30분 이내</div><div class="bl-track"><div class="bl-fill bl" style="width:31%"></div></div><div class="bl-val">31%</div></div>
+              <div class="bl-row"><div class="bl-label">30분 초과</div><div class="bl-track"><div class="bl-fill rd" style="width:25%"></div></div><div class="bl-val">25%</div></div>
+            </div>
+          </div>
+
+          <div class="dc">
+            <div class="dc-head">
+              <div><div class="dc-title">심박 변동 지수</div><div class="dc-sub">웨어러블 · 정서 안정성 지표</div></div>
+              <span class="tag bl">생체</span>
+            </div>
+            <div style="display:flex;gap:18px;margin:10px 0 16px">
+              <div>
+                <div style="font-size:12px;color:var(--tm);margin-bottom:6px">정상 범위</div>
+                <div style="font-size:38px;font-weight:800;color:var(--green);letter-spacing:-0.04em">78<span style="font-size:18px;color:var(--ts)">%</span></div>
+              </div>
+              <div>
+                <div style="font-size:12px;color:var(--tm);margin-bottom:6px">이상 감지</div>
+                <div style="font-size:38px;font-weight:800;color:var(--amber);letter-spacing:-0.04em">22<span style="font-size:18px;color:var(--ts)">%</span></div>
+              </div>
+            </div>
+            <div class="ib" style="font-size:13px">
+              ★ 이상 감지 → <strong style="color:var(--tp)">정서 안정성 축</strong> 위험 보정값 반영
+            </div>
+          </div>
+
+          <div class="dc">
+            <div class="dc-head">
+              <div><div class="dc-title">환율 리스크 노출도</div><div class="dc-sub">고변동 통화 보유 비중 기반</div></div>
+              <span class="tag tl">금융</span>
+            </div>
+            <div class="bl-list">
+              <div class="bl-row"><div class="bl-label">저위험</div><div class="bl-track"><div class="bl-fill gn" style="width:52%"></div></div><div class="bl-val">52%</div></div>
+              <div class="bl-row"><div class="bl-label">중위험</div><div class="bl-track"><div class="bl-fill cy" style="width:33%"></div></div><div class="bl-val">33%</div></div>
+              <div class="bl-row"><div class="bl-label">고위험</div><div class="bl-track"><div class="bl-fill rd" style="width:15%"></div></div><div class="bl-val">15%</div></div>
+            </div>
+            <div style="margin-top:14px;font-size:14px;color:var(--ts)">
+              평균 보유 통화 <strong style="color:var(--tp)">3.4개</strong> · 최다 노출 <strong style="color:var(--amber)">THB, VND</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ap">
+        <div class="ap-head">
+          <div class="ap-icon">✦</div>
+          <div>
+            <div class="ap-title">ARC AI — 데이터 항목 탐색 및 스키마 조회</div>
+            <div class="ap-sub">워커 채팅 패턴까지 학습한 동일 모델 · 자연어로 항목 조회</div>
+          </div>
+        </div>
+        <div class="ap-items">
+          <div class="ap-item" onclick="go('ca')"><span class="ap-ic">🫀</span> "심박 데이터 품질 90% 이상 유저 기준 스키마 보여줘"<span class="ap-arrow">→</span></div>
+          <div class="ap-item" onclick="go('ca')"><span class="ap-ic">🌙</span> "기상 시각 편차 ±15분 이내 유저 루틴 데이터 전체 항목"<span class="ap-arrow">→</span></div>
+          <div class="ap-item" onclick="go('ca')"><span class="ap-ic">💱</span> "환율 리스크 낮고 동의율 80%+ 유저 금융 데이터 API"<span class="ap-arrow">→</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 광고 탐색 ══ -->
+    <div class="page" id="p-ad-ex">
+      <div class="ph">
+        <div><div class="ph-title">세그먼트 탐색</div><div class="ph-sub">조건 설정 → 오디언스 수 실시간 계산</div></div>
+      </div>
+
+      <div class="fp">
+        <div class="fp-row">
+          <div class="fp-label">체류 지역</div>
+          <div class="chip on" onclick="tc(this)">SEA 전체</div>
+          <div class="chip" onclick="tc(this)">태국</div>
+          <div class="chip" onclick="tc(this)">베트남</div>
+          <div class="chip" onclick="tc(this)">인도네시아</div>
+          <div class="chip" onclick="tc(this)">EU</div>
+        </div>
+        <div class="fp-row">
+          <div class="fp-label">체류 기간</div>
+          <div class="chip" onclick="tc(this)">1개월 미만</div>
+          <div class="chip" onclick="tc(this)">1~3개월</div>
+          <div class="chip on" onclick="tc(this)">3~6개월</div>
+          <div class="chip on" onclick="tc(this)">6개월+</div>
+        </div>
+        <div class="fp-row">
+          <div class="fp-label">이동 성향</div>
+          <div class="chip on" onclick="tc(this)">계획형 70%+</div>
+          <div class="chip" onclick="tc(this)">혼합형</div>
+          <div class="chip" onclick="tc(this)">즉흥형</div>
+        </div>
+        <div class="fp-row">
+          <div class="fp-label">소비 패턴</div>
+          <div class="chip on" onclick="tc(this)">충동 지출 낮음</div>
+          <div class="chip" onclick="tc(this)">해외 구독 높음</div>
+          <div class="chip" onclick="tc(this)">현지 소비 집중</div>
+          <div class="chip" onclick="tc(this)">고소비</div>
+        </div>
+        <div class="fp-result">
+          <div>
+            <div class="fp-num">18,240</div>
+            <div class="fp-unit">명 · 조건 일치 오디언스</div>
+          </div>
+          <div class="er">
+            <button class="ebtn">Excel</button>
+            <button class="ebtn">PDF 리포트</button>
+            <button class="ebtn p">세그먼트 구매 →</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="sh"><div class="sh-title">세그먼트 프리셋</div></div>
+        <div class="sl">
+          <div class="sl-item">
+            <div class="sl-dot" style="background:var(--blue)"></div>
+            <div class="sl-info">
+              <div class="sl-name">루틴형 장기 체류 노마드</div>
+              <div class="sl-desc">3개월+ 체류 · 계획형 이동 70%+ · 기상 편차 ±20분 이내</div>
+            </div>
+            <div><div class="sl-count" style="color:var(--blue)">44.1K</div><div class="sl-unit">명</div></div>
+            <div class="sl-arrow">›</div>
+          </div>
+          <div class="sl-item">
+            <div class="sl-dot" style="background:var(--cyan)"></div>
+            <div class="sl-info">
+              <div class="sl-name">고소비 테크 워커</div>
+              <div class="sl-desc">해외 SaaS 구독 높음 · 다통화 3개+ · 충동 지출 하위 20%</div>
+            </div>
+            <div><div class="sl-count" style="color:var(--cyan)">21.3K</div><div class="sl-unit">명</div></div>
+            <div class="sl-arrow">›</div>
+          </div>
+          <div class="sl-item">
+            <div class="sl-dot" style="background:var(--teal)"></div>
+            <div class="sl-info">
+              <div class="sl-name">SEA 고이동성 프리랜서</div>
+              <div class="sl-desc">SEA 체류 · 월 1회+ 국가 이동 · 프리랜서 소득 검증</div>
+            </div>
+            <div><div class="sl-count" style="color:var(--teal)">38.7K</div><div class="sl-unit">명</div></div>
+            <div class="sl-arrow">›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 마이데이터 카탈로그 ══ -->
+    <div class="page" id="p-my-ca">
+      <div class="ph">
+        <div><div class="ph-title">데이터 항목 카탈로그</div><div class="ph-sub">수집 항목 · 품질 · 스키마 · 동의율</div></div>
+        <div class="ph-actions">
+          <button class="btn btn-g">스키마 전체 다운로드</button>
+          <button class="btn btn-p">API 연동 →</button>
+        </div>
+      </div>
+
+      <div class="cat">
+        <div class="cat-head">
+          <div class="cat-hc">항목명</div>
+          <div class="cat-hc">수집 빈도</div>
+          <div class="cat-hc">동의율</div>
+          <div class="cat-hc">품질</div>
+          <div class="cat-hc">갱신</div>
+        </div>
+        <div class="cat-row">
+          <div><div class="cat-name">기상 시각 편차</div><div class="cat-cat">생활 루틴 · 웨어러블</div></div>
+          <div class="cat-val">1회 / 일</div>
+          <div class="cat-val">81%</div>
+          <div class="qb"><div class="qt"><div class="qf" style="width:92%"></div></div><span class="q-val">92%</span></div>
+          <span class="cbadge hi">실시간</span>
+        </div>
+        <div class="cat-row">
+          <div><div class="cat-name">심박 변동 이상 감지</div><div class="cat-cat">생체 데이터 · 정서 안정성</div></div>
+          <div class="cat-val">연속 수집</div>
+          <div class="cat-val">68%</div>
+          <div class="qb"><div class="qt"><div class="qf" style="width:87%"></div></div><span class="q-val">87%</span></div>
+          <span class="cbadge hi">30초</span>
+        </div>
+        <div class="cat-row">
+          <div><div class="cat-name">환율 리스크 노출도</div><div class="cat-cat">금융 · 다통화 자산</div></div>
+          <div class="cat-val">거래 시</div>
+          <div class="cat-val">91%</div>
+          <div class="qb"><div class="qt"><div class="qf" style="width:95%"></div></div><span class="q-val">95%</span></div>
+          <span class="cbadge hi">실시간</span>
+        </div>
+        <div class="cat-row">
+          <div><div class="cat-name">앱 채팅 발화 패턴</div><div class="cat-cat">AI 채팅 · 정서·정보 편향</div></div>
+          <div class="cat-val">채팅 시</div>
+          <div class="cat-val">61%</div>
+          <div class="qb"><div class="qt"><div class="qf" style="width:78%"></div></div><span class="q-val">78%</span></div>
+          <span class="cbadge md">실시간</span>
+        </div>
+        <div class="cat-row">
+          <div><div class="cat-name">이동 계획성</div><div class="cat-cat">GPS · 체류 기록</div></div>
+          <div class="cat-val">이동 시</div>
+          <div class="cat-val">88%</div>
+          <div class="qb"><div class="qt"><div class="qf" style="width:93%"></div></div><span class="q-val">93%</span></div>
+          <span class="cbadge hi">실시간</span>
+        </div>
+        <div class="cat-row">
+          <div><div class="cat-name">충동 지출 비율</div><div class="cat-cat">결제 데이터 · 소비 패턴</div></div>
+          <div class="cat-val">결제 시</div>
+          <div class="cat-val">93%</div>
+          <div class="qb"><div class="qt"><div class="qf" style="width:96%"></div></div><span class="q-val">96%</span></div>
+          <span class="cbadge hi">실시간</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="sh"><div class="sh-title">스키마 미리보기</div></div>
+        <div class="schema">
+          <div><span class="sk">"user_id"</span>: <span class="st">string</span>, <span class="sc2">// 비식별 UUID</span></div>
+          <div><span class="sk">"wakeup_deviation_min"</span>: <span class="st">float</span>, <span class="sc2">// 기상 시각 편차 (분)</span></div>
+          <div><span class="sk">"hrv_anomaly_flag"</span>: <span class="st">boolean</span>, <span class="sc2">// 심박 이상 여부</span></div>
+          <div><span class="sk">"chat_sentiment_score"</span>: <span class="st">float</span>, <span class="sc2">// 채팅 감정 지수 0.0~1.0</span></div>
+          <div><span class="sk">"fx_risk_score"</span>: <span class="st">float</span>, <span class="sc2">// 환율 리스크 0.0~1.0</span></div>
+          <div><span class="sk">"movement_plan_ratio"</span>: <span class="st">float</span>, <span class="sc2">// 계획적 이동 비율</span></div>
+          <div><span class="sk">"impulse_spend_ratio"</span>: <span class="st">float</span>, <span class="sc2">// 충동 지출 비율</span></div>
+          <div><span class="sk">"consent_flags"</span>: <span class="st">object</span>, <span class="sc2">// 항목별 동의 여부</span></div>
+          <div><span class="sk">"updated_at"</span>: <span class="st">timestamp</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 광고 카탈로그 (fallback) ══ -->
+    <div class="page" id="p-ad-ca">
+      <div class="ph">
+        <div><div class="ph-title">데이터 카탈로그</div><div class="ph-sub">광고·리서치 활용 항목 전체 목록</div></div>
+        <div class="ph-actions">
+          <button class="btn btn-p">세그먼트 추출 →</button>
+        </div>
+      </div>
+      <div class="ib" style="font-size:15px;padding:20px 24px;">
+        광고·리서치사 카탈로그 뷰는 준비 중입니다. 세그먼트 탐색에서 원하는 조건을 직접 설정하세요.
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+let p = 'ad', pg = 'ov';
+
+function enter(type) {
+  document.getElementById('ob').style.display = 'none';
+  document.getElementById('shell').style.display = 'grid';
+  p = type; pg = 'ov';
+  updateUI(); render();
+}
+
+function switchP(type) {
+  p = type; pg = 'ov';
+  updateUI(); render();
+}
+
+function go(page) {
+  pg = page;
+  render();
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('on'));
+  const el = document.getElementById('n-' + page);
+  if (el) el.classList.add('on');
+}
+
+function render() {
+  document.querySelectorAll('.page').forEach(el => el.classList.remove('on'));
+  const id = 'p-' + p + '-' + pg;
+  const el = document.getElementById(id);
+  if (el) el.classList.add('on');
+}
+
+function updateUI() {
+  document.getElementById('pt-ad').classList.toggle('on', p === 'ad');
+  document.getElementById('pt-my').classList.toggle('on', p === 'my');
+  document.getElementById('av').textContent = p === 'ad' ? 'A' : 'M';
+  document.getElementById('ex-badge').textContent = p === 'ad' ? '3' : '6';
+  document.getElementById('ai-ph').textContent = p === 'ad'
+    ? '세그먼트를 자연어로 탐색하세요 — 예: "동남아 6개월+ 체류, 루틴 안정적인 프리랜서"'
+    : '데이터 항목을 탐색하세요 — 예: "심박 품질 90% 이상 유저 스키마 보여줘"';
+}
+
+function tc(el) { el.classList.toggle('on'); }
+</script>
+</body>
+</html>
